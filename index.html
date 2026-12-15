@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelebek Beslenme Danışmanlığı</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:25px 15px;
+ font-family:Arial,sans-serif;
+ background:#f1f6f1;color:#294b37;
+}
+.container{
+ max-width:650px;margin:auto;background:white;
+ padding:30px;border-radius:20px;
+ box-shadow:0 5px 25px #00000012;
+}
+.logo{text-align:center;font-size:38px}
+h1{text-align:center;color:#397b50;font-size:25px}
+.subtitle{text-align:center;color:#718477;font-size:14px}
+.progress{height:7px;background:#e5eee6;border-radius:10px;margin:25px 0}
+.progress div{height:100%;width:25%;background:#4d9662;border-radius:10px}
+h2{font-size:19px;margin-top:25px}
+label{display:block;margin:15px 0 7px;font-weight:bold;font-size:14px}
+input,select,textarea{
+ width:100%;padding:13px;border:1px solid #d8e3d9;
+ border-radius:9px;font-size:15px;background:#fff;
+}
+button{
+ width:100%;padding:14px;border:0;border-radius:10px;
+ background:#438456;color:white;font-size:16px;
+ font-weight:bold;margin-top:25px;cursor:pointer;
+}
+.note{font-size:12px;color:#78877c;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="container">
+ <div class="logo">🦋</div>
+ <h1>Kelebek Beslenme Danışmanlığı</h1>
+ <p class="subtitle">Sağlık ve Beslenme Değerlendirme Formu</p>
+
+ <div class="progress"><div></div></div>
+
+ <h2>Hoş geldiniz!</h2>
+ <p>Bu form, beslenme danışmanlığı öncesinde sizi daha iyi tanımamıza yardımcı olacaktır.</p>
+
+ <label>Adınız Soyadınız</label>
+ <input type="text" placeholder="Adınız ve soyadınız">
+
+ <label>Yaşınız</label>
+ <input type="number" min="1" max="120" placeholder="Yaşınız">
+
+ <label>Cinsiyet</label>
+ <select>
+  <option value="">Seçiniz</option>
+  <option>Kadın</option>
+  <option>Erkek</option>
+  <option>Belirtmek istemiyorum</option>
+ </select>
+
+ <label>Telefon numaranız</label>
+ <input type="tel" placeholder="05XX XXX XX XX">
+
+ <p class="note">Bilgileriniz yalnızca danışmanlık süreci kapsamında kullanılmalıdır. Bu ilk taslakta bilgiler hiçbir yere gönderilmez veya kaydedilmez.</p>
+
+ <button type="button" onclick="alert('İlk taslak ekranı hazır! Henüz veri gönderimi etkin değil.')">Devam Et</button>
+</div>
+</body>
+</html>
