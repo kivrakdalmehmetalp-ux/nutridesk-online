@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriDesk | Kelebek Beslenme Danışmanlığı</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f2f7f2;
+ color:#294b37;
+}
+header{
+ background:white;
+ padding:18px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #e6eee6;
+}
+.brand{font-size:19px;font-weight:bold;color:#36784c}
+.brand small{display:block;font-size:11px;color:#829486;font-weight:normal}
+.hero{
+ max-width:1000px;
+ margin:65px auto;
+ padding:25px;
+ text-align:center;
+}
+.logo{font-size:65px}
+h1{font-size:34px;color:#34794b;margin:12px 0}
+.description{
+ max-width:600px;
+ margin:15px auto;
+ color:#718477;
+ line-height:1.8;
+}
+.panel{
+ max-width:620px;
+ margin:35px auto;
+ background:white;
+ border-radius:22px;
+ padding:35px;
+ box-shadow:0 8px 35px #294b3710;
+}
+.panel h2{font-size:21px}
+.features{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin:25px 0;
+ text-align:left;
+}
+.feature{
+ background:#f3f8f3;
+ border-radius:12px;
+ padding:15px;
+ font-size:14px;
+}
+button{
+ background:#438456;
+ color:white;
+ border:0;
+ padding:16px 25px;
+ width:100%;
+ border-radius:12px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#326b43}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#87968a;
+ font-size:12px;
+}
+@media(max-width:550px){
+ h1{font-size:27px}
+ .features{grid-template-columns:1fr}
+ .panel{padding:23px}
+ .hero{margin:35px auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  NutriDesk
+  <small>Kelebek Beslenme Danışmanlığı</small>
+ </div>
+ <div>🦋</div>
+</header>
+
+<main class="hero">
+ <div class="logo">🦋</div>
+ <h1>Kelebek Beslenme Danışmanlığı</h1>
+ <p class="description">
+  Sağlıklı yaşama doğru kişisel bir adım.
+  Beslenme alışkanlıklarınızı ve yaşam tarzınızı
+  daha yakından tanımak için değerlendirme formumuza hoş geldiniz.
+ </p>
+
+ <section class="panel">
+  <h2>Sağlık ve Beslenme Değerlendirmesi</h2>
+  <p class="description">
+   Formumuz dört bölümden oluşmaktadır.
+   Soruları dikkatlice okuyarak size en uygun cevapları seçiniz.
+  </p>
+
+  <div class="features">
+   <div class="feature">📋 Genel Bilgiler</div>
+   <div class="feature">🌿 Mide Asidi Öz Testi</div>
+   <div class="feature">🧬 Pankreas Enzimleri</div>
+   <div class="feature">🦋 Kandida Tarama</div>
+  </div>
+
+  <button type="button" onclick="alert('Anket bölümü bir sonraki geliştirme aşamasında eklenecek.')">
+   Değerlendirmeye Başla
+  </button>
+ </section>
+</main>
+
+<footer>
+ © Kelebek Beslenme Danışmanlığı · NutriDesk Online
+</footer>
+
+</body>
+</html>
