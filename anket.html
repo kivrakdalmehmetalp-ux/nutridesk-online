@@ -4,186 +4,365 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NutriDesk - Danışan Anketi</title>
+<title>NutriDesk | Sağlık ve Beslenme Anketi</title>
+
 <style>
-:root{--g:#438456;--dark:#294b37;--bg:#f1f7f1}
+:root{
+ --green:#438456;
+ --dark:#294b37;
+ --bg:#f1f7f1;
+ --light:#e6f2e8;
+ --border:#dce8dd;
+ --muted:#718477;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--dark)}
-header{background:white;padding:18px 5%;border-bottom:1px solid #dce8dd}
-.brand{font-weight:bold;color:var(--g)}
-.brand small{display:block;font-size:11px;color:#849487;margin-top:4px;font-weight:normal}
-main{max-width:850px;margin:30px auto;padding:0 14px}
-.card{background:white;border-radius:18px;padding:25px;box-shadow:0 6px 24px #1d46200d}
-h1{font-size:24px}
-h2{font-size:19px}
-.muted{color:#718477;line-height:1.6}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0}
-.tab{padding:12px 5px;border:1px solid #dce8dd;background:white;border-radius:9px;cursor:pointer;color:var(--dark);font-size:12px}
-.tab.active{background:#e6f2e8;border-color:var(--g);color:var(--g);font-weight:bold}
-.progress{height:7px;background:#e8efe8;border-radius:20px;margin:15px 0 22px;overflow:hidden}
-.bar{height:100%;background:var(--g);width:25%;transition:.2s}
-.q{border:1px solid #dce8dd;border-radius:12px;padding:15px;margin:13px 0}
-.q label.title{display:block;font-weight:bold;line-height:1.5;margin-bottom:12px}
-input[type=text],input[type=email],input[type=number],input[type=date],input[type=tel],textarea,select{width:100%;padding:12px;border:1px solid #ccdace;border-radius:9px;font:inherit}
-textarea{min-height:85px}
-.choices{display:grid;gap:10px}
-.choices label{display:flex;gap:9px;align-items:flex-start;line-height:1.4;cursor:pointer}
-.choices input{accent-color:var(--g);margin-top:3px}
-.actions{display:flex;gap:10px;margin-top:22px}
-button.main{flex:1;padding:14px;border:0;border-radius:10px;background:var(--g);color:white;font-size:15px;font-weight:bold;cursor:pointer}
-button.secondary{background:#e8efe8;color:var(--dark)}
-.notice{background:#fff8e8;padding:13px;border-radius:10px;font-size:12px;line-height:1.5;margin-top:20px}
-footer{text-align:center;color:#819084;font-size:12px;padding:25px}
-@media(max-width:600px){.tabs{grid-template-columns:repeat(2,1fr)}.card{padding:17px}h1{font-size:21px}}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--dark);
+ font-family:Arial,sans-serif;
+}
+header{
+ background:white;
+ padding:18px 5%;
+ border-bottom:1px solid var(--border);
+}
+.brand{
+ font-weight:bold;
+ color:var(--green);
+ font-size:20px;
+}
+.brand small{
+ display:block;
+ font-size:12px;
+ color:#849487;
+ margin-top:5px;
+ font-weight:normal;
+}
+main{
+ max-width:900px;
+ margin:30px auto;
+ padding:0 14px;
+}
+.card{
+ background:white;
+ border-radius:18px;
+ padding:26px;
+ box-shadow:0 6px 24px #1d46200d;
+}
+h1{font-size:25px;margin-top:0}
+h2{font-size:20px}
+.muted{color:var(--muted);line-height:1.6}
+.tabs{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+ margin:24px 0;
+}
+.tab{
+ padding:13px 5px;
+ border:1px solid var(--border);
+ background:white;
+ border-radius:9px;
+ cursor:pointer;
+ color:var(--dark);
+ font-size:12px;
+}
+.tab.active{
+ background:var(--light);
+ border-color:var(--green);
+ color:var(--green);
+ font-weight:bold;
+}
+.progress{
+ height:8px;
+ background:#e8efe8;
+ border-radius:20px;
+ margin:15px 0 22px;
+ overflow:hidden;
+}
+.bar{
+ height:100%;
+ width:25%;
+ background:var(--green);
+ transition:.3s;
+}
+.q{
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:16px;
+ margin:13px 0;
+}
+.q label.title{
+ display:block;
+ font-weight:bold;
+ line-height:1.5;
+ margin-bottom:12px;
+}
+input[type=text],
+input[type=email],
+input[type=number],
+input[type=date],
+input[type=tel],
+textarea,
+select{
+ width:100%;
+ padding:12px;
+ border:1px solid #ccdace;
+ border-radius:9px;
+ font:inherit;
+ background:white;
+ color:var(--dark);
+}
+textarea{min-height:90px;resize:vertical}
+.choices{display:grid;gap:11px}
+.choices label{
+ display:flex;
+ gap:9px;
+ align-items:flex-start;
+ line-height:1.45;
+ cursor:pointer;
+}
+.choices input{
+ accent-color:var(--green);
+ margin-top:3px;
+}
+.actions{
+ display:flex;
+ gap:10px;
+ margin-top:22px;
+}
+button.main{
+ flex:1;
+ padding:14px;
+ border:0;
+ border-radius:10px;
+ background:var(--green);
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button.secondary{
+ background:#e8efe8;
+ color:var(--dark);
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+.score{
+ background:#edf6ee;
+ border:1px solid #d4e7d7;
+ padding:16px;
+ border-radius:12px;
+ margin:18px 0;
+}
+.score strong{font-size:22px;color:var(--green)}
+.notice{
+ background:#fff8e8;
+ padding:14px;
+ border-radius:10px;
+ font-size:13px;
+ line-height:1.6;
+ margin-top:20px;
+}
+.summary{
+ background:#f7faf7;
+ border:1px solid var(--border);
+ padding:15px;
+ border-radius:10px;
+ margin:12px 0;
+}
+footer{
+ text-align:center;
+ color:#819084;
+ font-size:12px;
+ padding:25px;
+}
+@media(max-width:600px){
+ .tabs{grid-template-columns:repeat(2,1fr)}
+ .card{padding:17px}
+ h1{font-size:21px}
+ .actions{flex-direction:column}
+}
 </style>
 </head>
+
 <body>
 <header>
- <div class="brand">NutriDesk <small>Kelebek Beslenme Danışmanlığı</small></div>
+ <div class="brand">
+  NutriDesk
+  <small>Kelebek Beslenme Danışmanlığı</small>
+ </div>
 </header>
+
 <main>
 <section class="card">
+
 <h1>Sağlık ve Beslenme Değerlendirme Formu</h1>
-<p class="muted">Lütfen soruları dikkatlice okuyarak kendinize uygun cevapları işaretleyiniz.</p>
+<p class="muted">
+ Lütfen soruları dikkatlice okuyarak size uygun cevapları işaretleyiniz.
+ Bilmediğiniz konularda bunu belirtebilirsiniz.
+</p>
+
 <div class="tabs">
-<button class="tab active" data-i="0">1. Genel Bilgiler</button>
-<button class="tab" data-i="1">2. Mide Asidi</button>
-<button class="tab" data-i="2">3. Pankreas</button>
-<button class="tab" data-i="3">4. Kandida</button>
+ <button class="tab active" data-i="0">1. Genel Bilgiler</button>
+ <button class="tab" data-i="1">2. Mide Asidi</button>
+ <button class="tab" data-i="2">3. Pankreas</button>
+ <button class="tab" data-i="3">4. Kandida</button>
 </div>
+
 <div class="progress"><div class="bar" id="bar"></div></div>
 <div id="sectionTitle"></div>
 <div id="questions"></div>
+<div id="scoreArea"></div>
+
 <div class="actions">
-<button class="main secondary" id="prev">← Önceki</button>
-<button class="main" id="next">Sonraki bölüm →</button>
+ <button class="main secondary" id="prev">← Önceki</button>
+ <button class="main" id="next">Sonraki bölüm →</button>
 </div>
-<div class="notice">Bu form bir ön değerlendirme aracıdır, tıbbi tanı koymaz. Bu sürüm cevapları herhangi bir sunucuya göndermez veya kaydetmez.</div>
+
+<div class="notice">
+ <strong>Bilgilendirme:</strong>
+ Bu form bir ön değerlendirme aracıdır; tek başına tıbbi tanı koymaz.
+ Bu test sürümünde yanıtlarınız herhangi bir sunucuya gönderilmez
+ veya kalıcı olarak kaydedilmez. Gerçek danışan kullanımı öncesinde
+ güvenli veri aktarımı ve gerekli aydınlatma/onay süreçleri kurulmalıdır.
+</div>
+
 </section>
 </main>
+
 <footer>© Kelebek Beslenme Danışmanlığı · NutriDesk Online</footer>
+
 <script>
-const T=(n,t)=>({n,t,type:"text"});
+const T=(n,t,type="text")=>({n,t,type});
 const N=(n,t)=>({n,t,type:"number"});
 const A=(n,t)=>({n,t,type:"textarea"});
-const R=(n,t,o)=>({n,t,type:"radio",opts:o});
-const M=(n,t,o)=>({n,t,type:"multi",opts:o});
+const R=(n,t,opts,points=null)=>({n,t,type:"radio",opts,points});
+const M=(n,t,opts)=>({n,t,type:"multi",opts});
+
+const yesNo=["Evet","Hayır"];
 
 const sections=[
 {
-title:"BÖLÜM 1 · GENEL BİLGİLER ANKETİ",
-desc:"Kişisel bilgileriniz, sağlık geçmişiniz ve yaşam tarzınız.",
-q:[
-T(1,"Adınız ve soyadınız *"),
-T(2,"E-posta adresiniz *"),
-N(3,"Yaşınız *"),
-T(4,"Bugünün tarihi *"),
-T(5,"Doğum tarihiniz *"),
-T(6,"Telefon numaranız *"),
-T(7,"Yaşadığınız şehir *"),
-N(8,"Ağırlığınız (kg) *"),
-N(9,"Boyunuz (cm) *"),
-T(10,"Doğum ağırlığınız *"),
-T(11,"Kaçıncı sırada doğdunuz? *"),
-A(12,"Genetik olarak bilinen durumlar *"),
-A(13,"Ailenizde bulunan hastalıklar *"),
-R(14,"Doğum şekliniz *",["Vajinal","Sezaryen","Bilmiyorum"]),
-R(15,"Anne sütü alma süreniz *",["6 aydan kısa","6 ay ve daha uzun","Bilmiyorum"]),
-R(16,"Ek besinlere geçme zamanınız *",["6. aydan önce","6. ayda","6. aydan sonra","Bilmiyorum"]),
-A(17,"Anneniz size hamileyken herhangi bir hastalık geçirdi mi veya ilaç kullandı mı? *"),
-A(18,"Hamilelik veya doğum sırasında herhangi bir sorun yaşandı mı? *"),
-A(19,"Daha önce yaşadığınız ancak şu anda daha az hissettiğiniz sağlık sorunları nelerdir? *"),
-A(20,"Daha önce antibiyotik kullandınız mı? En uzun kullanım süreniz ne kadardı? *"),
-A(21,"Sağlığınızdaki değişimi tetikleyen bir olay veya durum oldu mu? *"),
-A(22,"Genel şikayetleriniz ve rahatsızlıklarınız nelerdir? *"),
-A(23,"Bu şikayetleri ne zamandan beri yaşıyorsunuz? *"),
-A(24,"Daha iyi hissetmek için nelerin değişmesi gerektiğini düşünüyorsunuz? *"),
-A(25,"Genel olarak korkularınız ve kaygılarınız nelerdir? *"),
-A(26,"Sarımsak, soğan, lahana, brokoli, karnabahar, hindistancevizi, elma, karpuz, avokado, kayısı, armut, şeftali, kuru meyveler, çiğ sebzeler veya kurubaklagiller sizde rahatsızlık oluşturuyor mu? Belirtiniz. *"),
-A(27,"Şarap, bira, turşu, sirke, kefir, yoğurt, ayran, peynir, salam, sosis, patlıcan, domates, ıspanak, balık, muz, çilek, portakal, limon veya diğer turunçgiller sizde rahatsızlık oluşturuyor mu? Belirtiniz. *"),
-A(28,"Büyük tuvalete günde kaç defa veya ne sıklıkta çıkıyorsunuz? *"),
-M(29,"Dışkınızla ilgili aşağıdaki özelliklerden hangileri size uyuyor? *",["Su üstünde yüzme","İshal","Gevşek dışkı","Yumuşak ve şekilli dışkı","İnce ve uzun dışkı","Küçük ve sert parçalar","Zorlanarak dışkılama","Değişken dışkılama"]),
-R(30,"Bristol Gaita Skalası'na göre dışkı tipiniz hangisidir? *",["Tip 1 — Ayrı sert parçalar","Tip 2 — Topaklı sosis şeklinde","Tip 3 — Yüzeyi çatlak sosis şeklinde","Tip 4 — Düz ve yumuşak sosis şeklinde","Tip 5 — Yumuşak parçalar","Tip 6 — Lapa şeklinde parçalar","Tip 7 — Tamamen sulu"]),
-A(31,"Gaz durumunuzu açıklar mısınız? Sıklığı, çıkarabilme durumu ve kokusu nasıldır? *"),
-A(32,"Genel olarak kendinizi dinç ve enerjik hissediyor musunuz? *"),
-R(33,"Enerjinizi 0 ile 10 arasında değerlendiriniz. *",["0","1","2","3","4","5","6","7","8","9","10"]),
-M(34,"Aşağıdakilerden hangileri sizi belirgin şekilde etkiliyor? *",["Sigara dumanı","Parfüm","Kolonya","Egzoz dumanı","Diğer"]),
-A(35,"Ne işle uğraşıyorsunuz? Daha önce hangi işlerde çalıştınız? *"),
-A(36,"Evinizde veya iş yerinizde küf, nem, tadilat, tarım ilacı, kimyasal madde veya sigara dumanına maruziyet var mı? *"),
-M(37,"Dişlerinizle ilgili aşağıdakilerden hangileri size uyuyor? *",["Gümüş/cıva dolgu","Altın dolgu","Kaplama","Kanal tedavisi","İmplant","Diş ağrısı","Diş eti kanaması","Diş eti iltihabı","Çiğneme problemi","Diğer"]),
-A(38,"Amalgam veya siyah dolgunuzu hiç çıkarttırdınız mı? Ne zaman? *"),
-M(39,"Mevcut tanılarınız veya şikayetleriniz arasında hangileri bulunuyor? *",["İrritabl bağırsak sendromu","Reflü","Kolit","Ülser","Safra problemi","Astım","Kronik ağrı","Akciğer hastalıkları","Depresyon","Demans","Böbrek sorunları","Sık mantar enfeksiyonları","Hipertansiyon","Fibromiyalji","Otoimmün hastalık","Osteoartrit","Kaygı/anksiyete","Parkinson hastalığı","Kabızlık/ishal","Diyabet","İnsülin direnci","Hipoglisemi","Metabolik sendrom","Sedef hastalığı","Romatoid artrit","Multipl skleroz","Tiroit problemleri","Mide yanması","Kronik yorgunluk","Besin alerjileri","Çevresel alerjiler","Migren","Akne","Kanser","Diğer"]),
-A(40,"Her gece ortalama kaç saat uyursunuz? Hangi saatler arasında uyursunuz? *"),
-A(41,"Uykunuz kaliteli midir? Gece uyanır mısınız? Sabah dinlenmiş uyanır mısınız? *"),
-A(42,"Kullanmakta olduğunuz besin takviyeleri var mı? Varsa belirtiniz. *"),
-A(43,"Beslenme tedavi sürecinden beklentileriniz nelerdir? *"),
-R(44,"Şu anki genel durumunuzu 0 ile 10 arasında değerlendiriniz. *",["0","1","2","3","4","5","6","7","8","9","10"]),
-A(45,"Bu puanı iki puan yükseltmek için neyin değişmesi gerekir? *"),
-A(46,"Bu puanı iki puan daha yükseltmek için neyin değişmesi gerekir? *"),
-R(47,"Vücut tipiniz aşağıdaki gruplardan hangisine daha çok benziyor? Her grupta a daha ince, d daha dolgun yapıyı ifade eder. *",["1a — Karın/gövde ağırlıklı, ince","1b — Karın/gövde ağırlıklı","1c — Karın/gövde ağırlıklı, dolgun","1d — Karın/gövde ağırlıklı, geniş","2a — Dengeli/orantılı, ince","2b — Dengeli/orantılı","2c — Dengeli/orantılı, dolgun","2d — Dengeli/orantılı, geniş","3a — Kalça/basen ağırlıklı, ince","3b — Kalça/basen ağırlıklı","3c — Kalça/basen ağırlıklı, dolgun","3d — Kalça/basen ağırlıklı, geniş","4a — Erkek tipi üst gövde ağırlıklı, ince","4b — Erkek tipi üst gövde ağırlıklı","4c — Erkek tipi üst gövde ağırlıklı, dolgun","4d — Erkek tipi üst gövde ağırlıklı, geniş"]),
-A(48,"Eklemek istediğiniz başka bilgiler nelerdir? *")
-]
+ title:"BÖLÜM 1 · GENEL BİLGİLER ANKETİ",
+ desc:"Kişisel bilgileriniz, sağlık geçmişiniz ve yaşam tarzınız.",
+ q:[
+ T(1,"Adınız ve soyadınız *"),
+ T(2,"E-posta adresiniz *","email"),
+ N(3,"Yaşınız *"),
+ T(4,"Bugünün tarihi *","date"),
+ T(5,"Doğum tarihiniz *","date"),
+ T(6,"Telefon numaranız *","tel"),
+ T(7,"Yaşadığınız şehir *"),
+ N(8,"Ağırlığınız (kg) *"),
+ N(9,"Boyunuz (cm) *"),
+ T(10,"Doğum ağırlığınız *"),
+ T(11,"Kaçıncı sırada doğdunuz? *"),
+ A(12,"Genetik olarak bilinen durumlar *"),
+ A(13,"Ailenizde bulunan hastalıklar *"),
+ R(14,"Doğum şekliniz *",["Vajinal","Sezaryen","Bilmiyorum"]),
+ R(15,"Anne sütü alma süreniz *",["6 aydan kısa","6 ay ve daha uzun","Bilmiyorum"]),
+ R(16,"Ek besinlere geçme zamanınız *",["6. aydan önce","6. ayda","6. aydan sonra","Bilmiyorum"]),
+ A(17,"Anneniz size hamileyken hastalık geçirdi mi veya ilaç kullandı mı? *"),
+ A(18,"Hamilelik veya doğum sırasında herhangi bir sorun yaşandı mı? *"),
+ A(19,"Daha önce yaşadığınız ancak şu anda daha az hissettiğiniz sağlık sorunları nelerdir? *"),
+ A(20,"Antibiyotik kullandınız mı? En uzun kullanım süreniz ve ne zaman kullandığınız nedir? *"),
+ A(21,"Sağlığınızdaki değişimi tetikleyen bir olay veya durum oldu mu? *"),
+ A(22,"Genel şikayetleriniz ve rahatsızlıklarınız nelerdir? *"),
+ A(23,"Bu şikayetleri ne zamandan beri yaşıyorsunuz? *"),
+ A(24,"Daha iyi hissetmek için nelerin değişmesi gerektiğini düşünüyorsunuz? *"),
+ A(25,"Genel olarak korkularınız ve kaygılarınız nelerdir? *"),
+ A(26,"Aşağıdaki besinlerden hangileri sizde rahatsızlık oluşturuyor? Belirtiniz: Sarımsak, soğan, lahana, brokoli, karnabahar, Brüksel lahanası, hindistancevizi, elma, karpuz, avokado, kayısı, armut, şeftali, nektarin, kuru meyveler, çiğ sebzeler, pişmiş kurubaklagiller. *"),
+ A(27,"Aşağıdaki besinlerden hangileri sizde rahatsızlık oluşturuyor? Belirtiniz: Şarap, bira, turşu, sirke, kefir, yoğurt, ayran, peynir, salam, sosis, sucuk, patlıcan, domates, ıspanak, balık, bekletilmiş et, muz, çilek, portakal, limon ve diğer turunçgiller. *"),
+ A(28,"Büyük tuvalete günde kaç defa veya ne sıklıkta çıkıyorsunuz? *"),
+ M(29,"Dışkınızla ilgili aşağıdaki özelliklerden hangileri size uyuyor? *",["Su üstünde yüzme","İshal","Tam ishal olmayan gevşek dışkı","Yumuşak ve şekilli dışkı","İnce ve uzun dışkı","Küçük ve sert parçalar","Sert dışkı ve zorlanma","Değişken dışkılama"]),
+ R(30,"Bristol Gaita Skalası'na göre dışkı tipiniz hangisidir? *",["Tip 1 — Ayrı sert parçalar, çıkarması zor","Tip 2 — Topaklı sosis şeklinde","Tip 3 — Yüzeyinde çatlaklar olan sosis şeklinde","Tip 4 — Düz ve yumuşak sosis/yılan şeklinde","Tip 5 — Yumuşak, kenarları belirgin parçalar","Tip 6 — Düzensiz kenarlı, lapa şeklinde","Tip 7 — Katı parça içermeyen tamamen sulu"]),
+ A(31,"Gaz durumunuzu açıklar mısınız? Sıklığı, çıkarabilme durumu ve kokusu nasıldır? *"),
+ A(32,"Genel olarak kendinizi dinç ve enerjik hissediyor musunuz? *"),
+ R(33,"Enerjinizi 0 ile 10 arasında değerlendiriniz. *",["0","1","2","3","4","5","6","7","8","9","10"]),
+ M(34,"Aşağıdakilerden hangileri sizi belirgin şekilde etkiliyor? *",["Sigara dumanı","Parfüm","Kolonya","Egzoz dumanı","Diğer"]),
+ A(35,"Ne işle uğraşıyorsunuz? Daha önce hangi işlerde çalıştınız? *"),
+ M(36,"Çevrenizde aşağıdakilerden hangileri bulunuyor? *",["Tarım ilaçları","Su sızıntısı","Küf ve nem","Tadilat","Yeni boya","1980 öncesi boya","Eski görünümlü halı","İş yerinde kimyasallar","Evde sigara içen","İş yerinde sigara dumanı","Yakın çevrede sigara dumanı","Diğer"]),
+ M(37,"Dişlerinizle ilgili aşağıdakilerden hangileri size uyuyor? *",["Gümüş/cıva dolgu","Altın dolgu","Kaplama","Kanal tedavisi","İmplant","Diş ağrısı","Diş eti kanaması","Diş eti iltihabı","Çiğneme problemi","Diğer"]),
+ A(38,"Amalgam veya siyah dolgunuzu hiç çıkarttırdınız mı? Ne zaman? *"),
+ M(39,"Mevcut tanılarınız veya şikayetleriniz arasında hangileri bulunuyor? *",[
+ "İrritabl bağırsak sendromu (IBS)","Reflü","Kolit","Ülser","Safra kesesi problemi","Astım","Kronik ağrı","Akciğer hastalıkları","Depresyon","Demans","Böbrek sorunları","İnterstisyel sistit","Sık mantar enfeksiyonları","Cinsel sorunlar","Cinsel yolla bulaşan hastalıklar","Hipertansiyon","Fibromiyalji","Otoimmün hastalık","Osteoartrit","Kaygı/anksiyete","Parkinson hastalığı","Kabızlık/ishal","Diyabet","İnsülin direnci","Hipoglisemi","Metabolik sendrom","Sedef hastalığı","Romatoid artrit","Multipl skleroz (MS)","Yüksek kan yağları (kolesterol/trigliserit)","Tiroit problemleri","Mide yanması","Kronik yorgunluk sendromu","Besin alerjileri","Çevresel alerjiler","Migren","Akne","Kanser","Diğer"]),
+ A(40,"Her gece ortalama kaç saat uyursunuz? Hangi saatler arasında uyursunuz? *"),
+ A(41,"Uykunuz kaliteli midir? Gece uyanır mısınız? Sabah dinlenmiş uyanır mısınız? *"),
+ A(42,"Kullanmakta olduğunuz besin takviyeleri ve kullanım miktarları nelerdir? *"),
+ A(43,"Beslenme tedavi sürecinden beklentileriniz nelerdir? *"),
+ R(44,"Şu anki genel durumunuzu 0 ile 10 arasında değerlendiriniz. *",["0","1","2","3","4","5","6","7","8","9","10"]),
+ A(45,"Bu puanı iki puan yükseltmek için neyin değişmesi gerekir? *"),
+ A(46,"Bu puanı iki puan daha yükseltmek için neyin değişmesi gerekir? *"),
+ R(47,"Vücut tipiniz aşağıdaki gruplardan hangisine daha çok benziyor? Her grupta a daha ince, d daha dolgun yapıyı ifade eder. *",[
+ "1a — Karın/gövde ağırlıklı, ince","1b — Karın/gövde ağırlıklı","1c — Karın/gövde ağırlıklı, dolgun","1d — Karın/gövde ağırlıklı, belirgin dolgun",
+ "2a — Dengeli/orantılı, ince","2b — Dengeli/orantılı","2c — Dengeli/orantılı, dolgun","2d — Dengeli/orantılı, belirgin dolgun",
+ "3a — Kalça/basen ağırlıklı, ince","3b — Kalça/basen ağırlıklı","3c — Kalça/basen ağırlıklı, dolgun","3d — Kalça/basen ağırlıklı, belirgin dolgun",
+ "4a — Erkek tipi üst gövde ve karın ağırlıklı, ince","4b — Erkek tipi üst gövde ve karın ağırlıklı","4c — Erkek tipi üst gövde ve karın ağırlıklı, dolgun","4d — Erkek tipi üst gövde ve karın ağırlıklı, belirgin dolgun"
+ ]),
+ A(48,"Eklemek istediğiniz başka bilgiler nelerdir? *")
+ ]
 },
 {
-title:"BÖLÜM 2 · MİDE ASİDİ ÖZ TESTİ",
-desc:"Aşağıdaki soruları Evet veya Hayır olarak yanıtlayınız. Her Evet yanıtı 1 puan olarak sayılır.",
-q:[
-T(1,"Adınız ve soyadınız *"),
-...[
-"Öğünlerin hemen ardından şişkinlik veya geğirme yaşıyor musunuz?",
-"Yemekten sonra dolgunluk veya bulantı hissediyor musunuz?",
-"Sık sık rektum bölgesinde kaşıntı oluyor mu?",
-"Tırnaklarınız zayıf, soyulmuş veya çatlamış mı?",
-"Akne veya sivilce probleminiz var mı?",
-"Dışkınızda sindirilmemiş yiyecek görüyor musunuz?",
-"Yüzünüzde kılcal damar genişlemesi veya rozasea tanısı var mı?",
-"Demir eksikliğiniz var mı?",
-"Kandida veya parazit gibi kronik bağırsak enfeksiyonu yaşadınız mı?",
-"Birden fazla besine karşı alerjiniz var mı?",
-"Yemek sonrası şişkinlikle birlikte ağrı yaşıyor musunuz?",
-"Reflü veya gastroözofageal reflü tanısı aldınız mı?",
-"Asit blokeri, antasit veya proton pompası inhibitörü kullandınız mı?"
-].map((x,i)=>R(i+2,x+" *",["Evet","Hayır"]))
-]
+ title:"BÖLÜM 2 · MİDE ASİDİ ÖZ TESTİ",
+ desc:"Aşağıdaki soruları Evet veya Hayır olarak yanıtlayınız. Her Evet yanıtı 1 puandır.",
+ q:[
+ T(1,"Adınız ve soyadınız *"),
+ ...[
+ "Öğünlerin hemen ardından şişkinlik veya geğirme yaşıyor musunuz?",
+ "Yemekten sonra dolgunluk veya bulantı hissediyor musunuz?",
+ "Sık sık rektum bölgesinde kaşıntı oluyor mu?",
+ "Tırnaklarınız zayıf, soyulmuş veya çatlamış mı?",
+ "Ergenlik dönemi sonrasında da akne probleminiz var mı?",
+ "Dışkınızda sindirilmemiş yiyecek görüyor musunuz?",
+ "Yüzünüzde kılcal damar genişlemesi veya rozasea tanısı var mı?",
+ "Demir eksikliğiniz var mı?",
+ "Kandida veya parazit gibi kronik bağırsak enfeksiyonu yaşadınız mı?",
+ "Birden fazla besine karşı alerji geçmişiniz var mı?",
+ "Yemek sonrası şişkinlikle birlikte ağrı yaşıyor musunuz?",
+ "Reflü veya gastroözofageal reflü (GERD) tanısı aldınız mı?",
+ "Proton pompası inhibitörü, asit blokeri veya antasit kullandınız mı?"
+ ].map((x,i)=>R(i+2,x+" *",yesNo))
+ ]
 },
 {
-title:"BÖLÜM 3 · PANKREAS ENZİMLERİ ÖZ TESTİ",
-desc:"Aşağıdaki soruları Evet veya Hayır olarak yanıtlayınız. Her Evet yanıtı 1 puan olarak sayılır.",
-q:[
-T(1,"Adınız ve soyadınız *"),
-...[
-"Yemekten iki ila dört saat sonra hazımsızlık oluyor mu?",
-"Yemekten iki ila dört saat sonra mide rahatsızlığı veya şişkinlik oluyor mu?",
-"Dışkınızda sindirilmemiş yiyecek görüyor musunuz?",
-"Kronik kabızlığınız var mı?",
-"Daha önce B12 eksikliğiniz olduğu söylendi mi?",
-"Ayak bileklerinizde şişlik oluyor mu?",
-"Vücudunuz kolayca morarıyor mu?",
-"Glikoz intoleransı tanısı aldınız mı?",
-"Dışkınız soluk renkli, kötü kokulu veya normalden büyük miktarda mı?"
-].map((x,i)=>R(i+2,x+" *",["Evet","Hayır"]))
-]
+ title:"BÖLÜM 3 · PANKREAS ENZİMLERİ ÖZ TESTİ",
+ desc:"Aşağıdaki soruları Evet veya Hayır olarak yanıtlayınız. Her Evet yanıtı 1 puandır.",
+ q:[
+ T(1,"Adınız ve soyadınız *"),
+ ...[
+ "Yemekten iki ila dört saat sonra hazımsızlık oluyor mu?",
+ "Yemekten iki ila dört saat sonra mide rahatsızlığı veya şişkinlik oluyor mu?",
+ "Dışkınızda sindirilmemiş yiyecek görüyor musunuz?",
+ "Kronik kabızlığınız var mı?",
+ "Daha önce B12 eksikliğiniz olduğu söylendi mi?",
+ "Ayak bileklerinizde şişlik oluyor mu?",
+ "Vücudunuz kolayca morarıyor mu?",
+ "Glikoz intoleransı tanısı aldınız mı?",
+ "Dışkınız soluk renkli, kötü kokulu veya normalden büyük miktarda mı?"
+ ].map((x,i)=>R(i+2,x+" *",yesNo))
+ ]
 },
 {
-title:"BÖLÜM 4 · KANDİDA TARAMA ANKETİ",
-desc:"Her soruda size uygun puan seçeneğini işaretleyiniz. Puanlar cevaplarınızın sayısal özetidir; tek başına tanı anlamına gelmez.",
-q:[
-T(1,"Adınız ve soyadınız *"),
-R(2,"1. Akne nedeniyle tetrasiklinlerden veya diğer antibiyotiklerden bir ay veya daha uzun süre kullandınız mı? *",["Hayır / Uygun değil (0)","Evet (35 puan)"]),
-R(3,"2. Geniş spektrumlu antibiyotikleri iki ay veya daha uzun süre kullandınız mı ya da bir yıl içinde dört veya daha fazla kısa süreli kullanımınız oldu mu? *",["Hayır / Uygun değil (0)","Evet (35 puan)"]),
-R(4,"3. Herhangi bir dönemde geniş spektrumlu antibiyotik kullandınız mı? *",["Hayır / Uygun değil (0)","Evet (6 puan)"]),
-R(5,"4. İnatçı prostatit, vajinit veya üreme organlarını etkileyen başka problemler yaşadınız mı? *",["Hayır / Uygun değil (0)","Evet (25 puan)"]),
-R(6,"5. Hamile kaldınız mı? *",["Hayır (0)","Bir kere (3 puan)","İki veya daha fazla (5 puan)"]),
-R(7,"6. Doğum kontrol hapı kullandınız mı? *",["Hayır (0)","6 ay–2 yıl (8 puan)","2 yıldan fazla (15 puan)"]),
-R(8,"7. Prednizon, Dekadron veya diğer kortizon tipi ilaçları kullandınız mı? *",["Hayır (0)","İki hafta veya daha az (6 puan)","İki haftadan fazla (15 puan)"]),
-R(9,"8. Parfüm, böcek ilacı, çamaşırhane kokusu veya kimyasallar belirtilerinizi tetikliyor mu? *",["Hayır (0)","Hafif belirtiler (5 puan)","Orta veya şiddetli belirtiler (20 puan)"]),
-R(10,"9. Belirtileriniz küflü yerlerde veya nemli havalarda kötüleşiyor mu? *",["Hayır (0)","Evet (20 puan)"]),
-R(11,"10. Ayak mantarı, kasık mantarı veya cilt ve tırnaklarda kronik mantar enfeksiyonu yaşadınız mı? *",["Hayır (0)","Hafif–orta (10 puan)","Şiddetli veya kalıcı (20 puan)"]),
-R(12,"11. Şeker ve şekerli yiyeceklere karşı isteğiniz yüksek mi? *",["Hayır (0)","Evet (10 puan)"]),
-R(13,"12. Ekmek ve türevlerine karşı isteğiniz yüksek mi? *",["Hayır (0)","Evet (10 puan)"]),
-R(14,"13. Alkole karşı isteğiniz yüksek mi? *",["Hayır (0)","Evet (10 puan)"]),
-R(15,"14. Sigara dumanı sizi fiziksel olarak rahatsız ediyor mu? *",["Hayır (0)","Evet (10 puan)"])
-]
+ title:"BÖLÜM 4 · KANDİDA TARAMA ANKETİ",
+ desc:"Her soruda size uygun seçeneği işaretleyiniz. Puanlar otomatik hesaplanır; bu puanlar tanı değildir.",
+ q:[
+ T(1,"Adınız ve soyadınız *"),
+ R(2,"1. Akne nedeniyle tetrasiklin veya diğer antibiyotikleri bir ay ya da daha uzun süre kullandınız mı? *",["Hayır (0 puan)","Evet (35 puan)"],[0,35]),
+ R(3,"2. Geniş spektrumlu antibiyotikleri iki ay veya daha uzun süre kullandınız mı ya da bir yıl içinde dört veya daha fazla kısa süreli kullanımınız oldu mu? *",["Hayır (0 puan)","Evet (35 puan)"],[0,35]),
+ R(4,"3. Herhangi bir dönemde geniş spektrumlu antibiyotik kullandınız mı? *",["Hayır (0 puan)","Evet (6 puan)"],[0,6]),
+ R(5,"4. İnatçı prostatit, vajinit veya üreme organlarını etkileyen başka problemler yaşadınız mı? *",["Hayır / Uygun değil (0 puan)","Evet (25 puan)"],[0,25]),
+ R(6,"5. Hamile kaldınız mı? *",["Hayır / Uygun değil (0 puan)","Bir kere (3 puan)","İki veya daha fazla (5 puan)"],[0,3,5]),
+ R(7,"6. Doğum kontrol hapı kullandınız mı? *",["Hayır / Uygun değil (0 puan)","6 ay–2 yıl (8 puan)","2 yıldan fazla (15 puan)"],[0,8,15]),
+ R(8,"7. Prednizon, Dekadron veya diğer kortizon tipi ilaçları kullandınız mı? *",["Hayır (0 puan)","İki hafta veya daha az (6 puan)","İki haftadan fazla (15 puan)"],[0,6,15]),
+ R(9,"8. Parfüm, böcek ilacı, çamaşırhane kokusu veya kimyasallar belirtilerinizi tetikliyor mu? *",["Hayır (0 puan)","Hafif belirtiler (5 puan)","Orta veya şiddetli belirtiler (20 puan)"],[0,5,20]),
+ R(10,"9. Belirtileriniz küflü yerlerde veya nemli, havasız havalarda kötüleşiyor mu? *",["Hayır (0 puan)","Evet (20 puan)"],[0,20]),
+ R(11,"10. Ayak mantarı, kasık mantarı veya cilt ve tırnaklarda kronik mantar enfeksiyonu yaşadınız mı? *",["Hayır (0 puan)","Hafif–orta (10 puan)","Şiddetli veya kalıcı (20 puan)"],[0,10,20]),
+ R(12,"11. Şeker ve şekerli yiyeceklere karşı isteğiniz yüksek mi? *",["Hayır (0 puan)","Evet (10 puan)"],[0,10]),
+ R(13,"12. Ekmek ve tahıl ürünlerine karşı isteğiniz yüksek mi? *",["Hayır (0 puan)","Evet (10 puan)"],[0,10]),
+ R(14,"13. Alkole karşı isteğiniz yüksek mi? *",["Hayır (0 puan)","Evet (10 puan)"],[0,10]),
+ R(15,"14. Sigara dumanı sizi fiziksel olarak rahatsız ediyor mu? *",["Hayır (0 puan)","Evet (10 puan)"],[0,10])
+ ]
 }
 ];
 
@@ -191,35 +370,63 @@ let current=0;
 const answers={};
 const key=(s,q)=>s+"_"+q.n;
 
+function getScore(sectionIndex){
+ const section=sections[sectionIndex];
+ let total=0;
+ section.q.forEach(q=>{
+  if(!q.points)return;
+  const answer=answers[key(sectionIndex,q)];
+  const index=q.opts.indexOf(answer);
+  if(index>=0)total+=q.points[index];
+ });
+ return total;
+}
+
 function render(){
- const s=sections[current];
+ const section=sections[current];
  document.getElementById("sectionTitle").innerHTML=
- `<h2>${s.title}</h2><p class="muted">${s.desc}</p>`;
+ `<h2>${section.title}</h2><p class="muted">${section.desc}</p>`;
+
  const host=document.getElementById("questions");
  host.innerHTML="";
- s.q.forEach(q=>{
+
+ section.q.forEach(q=>{
   const k=key(current,q);
   const box=document.createElement("div");
   box.className="q";
+
   const title=document.createElement("label");
   title.className="title";
   title.textContent=q.t;
   box.appendChild(title);
+
   if(q.type==="radio"||q.type==="multi"){
    const wrap=document.createElement("div");
    wrap.className="choices";
-   q.opts.forEach(opt=>{
+
+   q.opts.forEach((opt,index)=>{
     const label=document.createElement("label");
     const inp=document.createElement("input");
     inp.type=q.type==="multi"?"checkbox":"radio";
-    inp.name=k;inp.value=opt;
-    inp.checked=q.type==="multi"?(answers[k]||[]).includes(opt):answers[k]===opt;
+    inp.name=k;
+    inp.value=opt;
+
+    inp.checked=q.type==="multi"
+     ?(answers[k]||[]).includes(opt)
+     :answers[k]===opt;
+
     inp.onchange=()=>{
      if(q.type==="multi"){
-      let a=answers[k]||[];
-      answers[k]=inp.checked?[...a.filter(x=>x!==opt),opt]:a.filter(x=>x!==opt);
-     }else answers[k]=opt;
+      const old=answers[k]||[];
+      answers[k]=inp.checked
+       ?[...old,opt]
+       :old.filter(x=>x!==opt);
+     }else{
+      answers[k]=opt;
+     }
+     updateScore();
     };
+
     label.append(inp,document.createTextNode(opt));
     wrap.appendChild(label);
    });
@@ -231,36 +438,87 @@ function render(){
    el.oninput=()=>answers[k]=el.value;
    box.appendChild(el);
   }
+
   host.appendChild(box);
  });
- document.querySelectorAll(".tab").forEach((t,i)=>t.classList.toggle("active",i===current));
+
+ document.querySelectorAll(".tab").forEach((tab,i)=>{
+  tab.classList.toggle("active",i===current);
+ });
+
  document.getElementById("bar").style.width=((current+1)*25)+"%";
  document.getElementById("prev").disabled=current===0;
- document.getElementById("next").textContent=current===3?"Formu kontrol et":"Sonraki bölüm →";
+ document.getElementById("next").textContent=
+  current===3?"Formu kontrol et":"Sonraki bölüm →";
+
+ updateScore();
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
+function updateScore(){
+ const area=document.getElementById("scoreArea");
+
+ if(current===1){
+  area.innerHTML=`<div class="score">Mide asidi öz test puanı: <strong>${getScore(1)} / 13</strong></div>`;
+ }else if(current===2){
+  area.innerHTML=`<div class="score">Pankreas enzimleri öz test puanı: <strong>${getScore(2)} / 9</strong></div>`;
+ }else if(current===3){
+  area.innerHTML=`<div class="score">Kandida tarama puanı: <strong>${getScore(3)}</strong></div>`;
+ }else{
+  area.innerHTML="";
+ }
+}
+
 function valid(){
  for(const q of sections[current].q){
-  const v=answers[key(current,q)];
-  if(v===undefined||v===""||(Array.isArray(v)&&v.length===0)){
-   alert("Lütfen zorunlu soruyu yanıtlayın: "+q.n);
+  const value=answers[key(current,q)];
+  if(value===undefined||value===""||
+    (Array.isArray(value)&&value.length===0)){
+   alert("Lütfen yanıtlayınız:\n"+q.t);
    return false;
   }
  }
  return true;
 }
-document.getElementById("prev").onclick=()=>{if(current>0){current--;render()}};
+
+document.getElementById("prev").onclick=()=>{
+ if(current>0){
+  current--;
+  render();
+ }
+};
+
 document.getElementById("next").onclick=()=>{
  if(!valid())return;
- if(current<3){current++;render()}
- else alert("Form taslağı tamamlandı. Yanıtlar henüz gönderilmiyor veya kaydedilmiyor. Güvenli gönderim sistemi sonraki aşamada kurulacaktır.");
+
+ if(current<3){
+  current++;
+  render();
+ }else{
+  const summary=document.getElementById("questions");
+  summary.innerHTML=`
+   <h2>Form kontrolü tamamlandı</h2>
+   <p class="muted">Bölümlerin cevapları kontrol edildi. Bu test sürümünde bilgiler gönderilmez veya kaydedilmez.</p>
+   <div class="summary">Mide asidi öz test puanı: <strong>${getScore(1)} / 13</strong></div>
+   <div class="summary">Pankreas enzimleri öz test puanı: <strong>${getScore(2)} / 9</strong></div>
+   <div class="summary">Kandida tarama puanı: <strong>${getScore(3)}</strong></div>
+   <p class="muted">Gerçek gönderim özelliği sonraki geliştirme aşamasında eklenecektir.</p>
+  `;
+  document.getElementById("scoreArea").innerHTML="";
+  document.getElementById("next").disabled=true;
+ }
 };
-document.querySelectorAll(".tab").forEach(t=>{
- t.onclick=()=>{
-  const target=Number(t.dataset.i);
-  if(target<=current||valid()){current=target;render()}
+
+document.querySelectorAll(".tab").forEach(tab=>{
+ tab.onclick=()=>{
+  const target=Number(tab.dataset.i);
+  if(target<=current||valid()){
+   current=target;
+   render();
+  }
  };
 });
+
 render();
 </script>
 </body>
